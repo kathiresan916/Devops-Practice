@@ -1,0 +1,6 @@
+[
+  {
+    "myth": "More lines of code means more productivity",
+    "truth": "Clean, readable code is more valuable than long code."
+  }
+]

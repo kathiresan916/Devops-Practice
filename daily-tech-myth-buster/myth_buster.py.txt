@@ -1,0 +1,57 @@
+import json
+import random
+def load_myths():
+    with open("myths.json", "r") as file:
+        return json.load(file)
+def save_myths(myths):
+    with open("myths.json", "w") as file:
+        json.dump(myths, file, indent=4)
+def add_myth():
+    myth = input("Enter the tech myth: ")
+    truth = input("Enter the truth: ")
+
+    myths = load_myths()
+    myths.append({
+        "myth": myth,
+        "truth": truth
+    })
+
+    save_myths(myths)
+    print("✅ Myth added successfully!")
+def show_random_myth():
+    myths = load_myths()
+    myth = random.choice(myths)
+
+    print("\n❌ MYTH:")
+    print(myth["myth"])
+    print("\n✅ TRUTH:")
+    print(myth["truth"])
+def show_all_myths():
+    myths = load_myths()
+
+    for index, myth in enumerate(myths, start=1):
+        print(f"\n{index}. ❌ {myth['myth']}")
+        print(f"   ✅ {myth['truth']}")
+def main():
+    while True:
+        print("\n--- Daily Tech Myth Buster ---")
+        print("1. Add a myth")
+        print("2. Show random myth")
+        print("3. Show all myths")
+        print("4. Exit")
+
+        choice = input("Choose an option: ")
+
+        if choice == "1":
+            add_myth()
+        elif choice == "2":
+            show_random_myth()
+        elif choice == "3":
+            show_all_myths()
+        elif choice == "4":
+            print("Goodbye! 👋")
+            break
+        else:
+            print("Invalid choice. Try again.")
+if __name__ == "__main__":
+    main()
